@@ -1,97 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Draw a point (1)</title>
+    <title>Virtual World</title>
   </head>
 
   <body onload="main()">
-    <canvas id="webgl" width="400" height="400">
-    Please use a browser that supports "canvas"
+    <style>
+      /* canvas {
+        cursor: none;
+      } */
+    </style>
+
+    <canvas id="webgl" width='600' height='600' tabindex="0">
+      Please use a browser that supports 'canvas'
     </canvas>
 
-    <p id="numdot"> XXX </p>
-
-    <p> 
-        Front Left Leg Angle <input type="range" min="0" max="30" value="0" class="slider" id="frontLeftSlide">
-        Animation: 
-        <button type="button" id="animationFrontLeftOnButton">ON</button>
-        <button type="button" id="animationFrontLeftOffButton">OFF</button>
-
-        Front Left Leg 2 Angle <input type="range" min="0" max="30" value="0" class="slider" id="frontLeft2Slide">
-        Animation: 
-        <button type="button" id="animationFrontLeft2OnButton">ON</button>
-        <button type="button" id="animationFrontLeft2OffButton">OFF</button>
-
-        Back Left Leg Angle <input type="range" min="0" max="30" value="0" class="slider" id="backLeftSlide">
-        Animation: 
-        <button type="button" id="animationBackLeftOnButton">ON</button>
-        <button type="button" id="animationBackLeftOffButton">OFF</button>
-
-        Back Left Leg 2 Angle <input type="range" min="0" max="30" value="0" class="slider" id="backLeft2Slide">
-        Animation: 
-        <button type="button" id="animationBackLeft2OnButton">ON</button>
-        <button type="button" id="animationBackLeft2OffButton">OFF</button>
-    </p>
-
-    <p> 
-        Front Right Leg Angle <input type="range" min="0" max="30" value="0" class="slider" id="frontRightSlide">
-        Animation: 
-        <button type="button" id="animationFrontRightOnButton">ON</button>
-        <button type="button" id="animationFrontRightOffButton">OFF</button>
-
-        Front Right Leg 2 Angle <input type="range" min="0" max="30" value="0" class="slider" id="frontRight2Slide">
-        Animation: 
-        <button type="button" id="animationFrontRight2OnButton">ON</button>
-        <button type="button" id="animationFrontRight2OffButton">OFF</button>
-
-        Back Right Leg Angle <input type="range" min="0" max="30" value="0" class="slider" id="backRightSlide">
-        Animation: 
-        <button type="button" id="animationBackRightOnButton">ON</button>
-        <button type="button" id="animationBackRightOffButton">OFF</button>
-
-        Back Right Leg 2 Angle <input type="range" min="0" max="30" value="0" class="slider" id="backRight2Slide">
-        Animation: 
-        <button type="button" id="animationBackRight2OnButton">ON</button>
-        <button type="button" id="animationBackRight2OffButton">OFF</button>
-    </p>
-
-    <p> 
-        Tail 1 Angle <input type="range" min="0" max="45" value="0" class="slider" id="tail1Slide">
-        Animation: 
-        <button type="button" id="animationTail1OnButton">ON</button>
-        <button type="button" id="animationTail1OffButton">OFF</button>
-
-        Tail 2 Angle <input type="range" min="0" max="30" value="0" class="slider" id="tail2Slide">
-        Animation: 
-        <button type="button" id="animationTail2OnButton">ON</button>
-        <button type="button" id="animationTail2OffButton">OFF</button>
-
-        Tail 3 Angle <input type="range" min="0" max="30" value="0" class="slider" id="tail3Slide">
-        Animation: 
-        <button type="button" id="animationTail3OnButton">ON</button>
-        <button type="button" id="animationTail3OffButton">OFF</button>
-    </p>
-
-    <p> 
-        Camera Angle <input type="range" min="-180" max="180" value="0" class="slider" id="angleSlide">
-    </p>
+    <p id="numdot">XXX</p>
 
     <p>
-        Animate All: 
-        <button id="animationAllToggleButton">OFF</button>
-
+       <label style="display: inline-block; width: 50px">Render Distance</label>
+      <input
+        type="range"
+        min="1"
+        max="3"
+        value="2"
+        class="slider"
+        id="render"
+      />
     </p>
+    <p style="max-width: 600px; line-height: 1.5;">
+      Story:<br>
+      War between the pumpkins and the lucky blocks ensue. The pumpkins fight a grave war to gather the great treasure hidden up away at the lucky blocks' shrine: The LUCKY Relic with the power to rule the world. 
+    </p>
+
+    <p style="max-width: 600px; line-height: 1.5;">
+      Controls:<br>
+      Use WASD to move. Use your mouse, Q, & E to turn. Use left click to place block and right click to remove. Click keys 1–6 to change block type.
+    </p>
+
+    <p style="max-width: 600px; line-height: 1.5;">
+      Blocks:<br>
+      <ul>
+        <li>1: Lucky Block</li>
+        <li>2: Grass Block</li>
+        <li>3: Dirt Block</li>
+        <li>4: Stone Block</li>
+        <li>5: Wooden Plank</li>
+        <li>6: Pumpkin</li>
+      </ul>
+    </p>
+
+
+    
 
     <script src="lib/webgl-utils.js"></script>
     <script src="lib/webgl-debug.js"></script>
     <script src="lib/cuon-utils.js"></script>
     <script src="lib/cuon-matrix.js"></script>
-    <script src="Triangle.js"></script>
-    <script src="Circle.js"></script>
-    <script src="Point.js"></script>
+    <script src="Sky.js"></script>
+    <script src="Chunk.js"></script>
     <script src="Cube.js"></script>
-    <script src="BlockyAnimal.js"></script>
-    
+    <script src="Camera.js"></script>
+    <script src="World.js"></script>
   </body>
 </html>
